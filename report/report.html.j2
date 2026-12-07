@@ -24,19 +24,18 @@ from <code>results/*.json</code>, written by the notebooks; <code>python run_all
 </div>
 
 <h2>1. Problem and data</h2>
-<p>A city hotline receives written messages in several languages; staff cannot read all of them, so messages
-must be grouped and routed to the right department automatically. If the grouping is driven by the language of a
-message rather than by its content, a Kazakh-speaking resident and a Russian-speaking neighbour reporting the same
-problem end up in different piles, and the minority-language pile is served worse. The thesis is therefore not only a
-statement about embeddings: it predicts who will be under-served.</p>
+<p>A city hotline receives written messages in several languages that no single operator can read, so they must be
+grouped and routed to departments automatically. If grouping follows the language of a message rather than its content,
+neighbours reporting the same problem in Kazakh and in Russian end up in different piles, and the minority-language pile
+is served worse. The thesis therefore predicts who will be under-served.</p>
 <p><b>Data.</b> Real citizen messages are not public, so the study uses <b>SIB-200</b> (Adelani et al., 2024): the
-{{ s0.n_sentences }} sentences of FLORES-200, professionally translated into 200+ languages and labelled with seven
+{{ "{:,}".format(s0.n_sentences) }} sentences of FLORES-200, professionally translated into 200+ languages and labelled with seven
 topics, which I map to illustrative city departments (e.g. <i>health</i> → Public Health, <i>sports</i> → Sports &amp;
 Youth). Six languages were chosen for an Almaty hotline: Kazakh, Russian, English, and Uzbek, Uyghur and Turkish
 (three scripts). The result is {{ "{:,}".format(s0.n_messages) }} messages. Two properties make this corpus a
 <b>controlled experiment</b> for the thesis: every sentence exists in all six languages with the same topic, so
 language and topic are statistically independent by design, and the topic mix is identical in every language.
-Any language structure that clustering finds is therefore structure of the representation, not of the data.
+Any language structure that clustering finds belongs to the representation, not to the data.
 The data are public (CC BY-SA 4.0), contain no personal information and are pinned to a fixed revision.</p>
 <p><b>Encoders.</b> The primary encoder is <code>paraphrase-multilingual-MiniLM-L12-v2</code> (384-d), the kind of
 small model a city would deploy. It was trained by multilingual distillation on parallel data for 50+ languages
@@ -71,10 +70,10 @@ and topic labels, which are never used to build them, through <b>adjusted mutual
 panel highlights one language (top) or one topic (bottom) in a single colour; grey = all other messages.</figcaption></figure>
 <p>{{ d.s1_map_text }}</p>
 
-<div class="row">
+<div class="row narrow">
 <figure><img src="{{ fig('s1_k_criteria') }}"><figcaption>Fig. 4. Internal criteria for k-means on both reductions (mean ± std, 5 seeds). {{ d.k_caption }}</figcaption></figure>
 </div>
-<div class="row">
+<div class="row narrow">
 <figure><img src="{{ fig('s1_ami_vs_k') }}"><figcaption>Fig. 5. AMI of k-means clusters with language (blue) and topic (orange) for every k. {{ d.ami_caption }}</figcaption></figure>
 </div>
 <p>{{ d.s1_ami_text }}</p>
@@ -95,8 +94,6 @@ the same mean and covariance and no clusters (band: ±2 sd over null draws).</fi
 </div>
 <p><b>The trap.</b> {{ d.trap_text }}</p>
 
-<figure><img src="{{ fig('s1_cluster_composition') }}"><figcaption>Fig. 7. Composition of the {{ s1.primary.k }} clusters of the primary
-pipeline ({{ s1.primary.name }}): language mix (left) and topic mix (right) of each cluster.</figcaption></figure>
 <table>
 <caption>Table 2b. Plain-language profiles of the primary clusters. Keywords (class-based TF-IDF) and examples come from the English versions of each cluster's messages, so every cluster can be read by one analyst.</caption>
 <tr><th>cluster</th><th>size</th><th style="text-align:left">who writes (language mix)</th><th style="text-align:left">what about (top topics)</th><th style="text-align:left">profile</th></tr>
@@ -107,9 +104,11 @@ pipeline ({{ s1.primary.name }}): language mix (left) and topic mix (right) of e
 <p>{{ d.profile_text }}</p>
 
 <div class="row">
+<figure style="flex: 1.25"><img src="{{ fig('s1_cluster_composition') }}"><figcaption>Fig. 7. Composition of the {{ s1.primary.k }} clusters of the primary
+pipeline ({{ s1.primary.name }}): language mix (left) and topic mix (right).</figcaption></figure>
 <figure><img src="{{ fig('s1_robustness') }}"><figcaption>Fig. 8. Robustness at k = 7 (mean ± std, 5 seeds): MiniLM, language-centred MiniLM and LaBSE.</figcaption></figure>
-<div><p><b>Is it the text or the encoder?</b> {{ d.robust_text }}</p></div>
 </div>
+<p><b>Is it the text or the encoder?</b> {{ d.robust_text }}</p>
 <div class="verdict"><b>Verdict on the thesis.</b> {{ d.verdict_long }}</div>
 
 <h2>3. Stage 2: generating synthetic messages (as embeddings)</h2>
@@ -119,24 +118,24 @@ z = 32, KL warm-up, early stopping on the validation loss) is swept over β ∈ 
 β* is chosen by a rule fixed in advance: the lowest Fréchet distance to the <i>validation</i> split. The
 <b>conditional WGAN-GP</b> (gradient penalty 10, 5 critic steps per generator step, 3,000 generator steps) is
 trained with 5 seeds. Generated vectors have no text; they are read by retrieving the nearest real message.
-<b>Metrics</b> (test split, mean ± std over 5 seeds): Fréchet embedding distance (FED, the FID formula on
-embeddings); precision/recall/coverage (Naeem et al., 2020); a classifier two-sample test (C2ST AUC, 0.5 = indistinguishable);
-<b>TSTR</b> (train the router on synthetic vectors only, test on real); and privacy: distance to the closest
-training record and a distance-based membership-inference attack (MIA AUC, 0.5 = no leakage). Two controls
+<b>Metrics</b> (test split, 5 seeds): Fréchet embedding distance (FED, the FID formula on embeddings),
+precision/recall/coverage (Naeem et al., 2020), a classifier two-sample test (C2ST AUC, 0.5 = indistinguishable),
+<b>TSTR</b> (train on synthetic, test on real) and privacy (distance to the closest training record; membership-inference
+AUC, 0.5 = no leakage). Two controls
 calibrate every test: a <i>collapsed</i> generator that emits only the seven topic centroids plus noise, and a
 <i>copying</i> generator that returns training vectors plus tiny noise.</p>
 
-<figure><img src="{{ fig('s2_beta_sweep') }}"><figcaption>Fig. {{ d.fig_beta }}. β sweep (mean ± std over 5 seeds). {{ d.beta_caption }}</figcaption></figure>
+<figure class="narrow"><img src="{{ fig('s2_beta_sweep') }}"><figcaption>Fig. 9. β sweep (mean ± std over 5 seeds). {{ d.beta_caption }}</figcaption></figure>
 <p>{{ d.beta_text }}</p>
 
 <div class="row">
-<figure style="flex: 1.75"><img src="{{ fig('s2_latent_space') }}"><figcaption>Fig. {{ d.fig_latent }}. VAE latent space (β = {{ s2.beta_star }}),
+<figure style="flex: 1.75"><img src="{{ fig('s2_latent_space') }}"><figcaption>Fig. 10. VAE latent space (β = {{ s2.beta_star }}),
 PCA of the latent means of test messages, one language highlighted per panel. {{ d.latent_caption }}</figcaption></figure>
-<figure><img src="{{ fig('s2_language_mix') }}"><figcaption>Fig. {{ d.fig_mix }}. Mode-collapse test: languages the reader assigns to generated vectors.</figcaption></figure>
+<figure><img src="{{ fig('s2_language_mix') }}"><figcaption>Fig. 11. Mode-collapse test: languages the reader assigns to generated vectors.</figcaption></figure>
 </div>
 
 <table>
-<caption>Table 2. Generators on the test split (mean ± std over 5 seeds). ↓ lower is better, ↑ higher is better; "real data" is a real sample of the same size.</caption>
+<caption>Table 3. Generators on the test split (mean ± std over 5 seeds). ↓ lower is better, ↑ higher is better; "real data" is a real sample of the same size.</caption>
 <tr><th>model</th><th>FED ↓</th><th>precision ↑</th><th>recall ↑</th><th>coverage ↑</th><th>C2ST AUC ↓</th><th>language TVD ↓</th><th>distinct NN ↑</th><th>TSTR ↑</th><th>MIA AUC ↓</th></tr>
 {% for name, row in d.gen_rows %}
 <tr><td>{{ name }}</td>{% for c in d.gen_cols %}<td>{{ row[c] }}</td>{% endfor %}</tr>
@@ -148,23 +147,23 @@ PCA of the latent means of test messages, one language highlighted per panel. {{
 <h2>4. Stage 3: does the router serve every language equally?</h2>
 <p><b>Setup.</b> The router is a multinomial logistic regression on MiniLM embeddings (C = {{ s3.C }}, chosen by
 grouped CV on the training split only). For the audit, out-of-fold predictions are produced for all
-{{ s0.n_sentences }} sentences with 5-fold cross-validation <i>grouped by sentence</i> (no translation of a test
+{{ "{:,}".format(s0.n_sentences) }} sentences with 5-fold cross-validation <i>grouped by sentence</i> (no translation of a test
 sentence is ever in training) and repeated with 5 seeds. Because the corpus is parallel, predictions form a matrix
 sentence × language, and every confidence interval below is a <b>paired bootstrap over sentences</b> (1,000
 resamples, all six translations resampled together); ± values are standard deviations over seeds.</p>
 
 <div class="row">
-<figure><img src="{{ fig('s3_accuracy_by_language') }}"><figcaption>Fig. {{ d.fig_acc }}. Routing accuracy by language with 95% CIs.
+<figure><img src="{{ fig('s3_accuracy_by_language') }}"><figcaption>Fig. 12. Routing accuracy by language with 95% CIs.
 Blue: languages in the encoder's multilingual training; orange: not.</figcaption></figure>
-<figure><img src="{{ fig('s3_recall_heatmap') }}"><figcaption>Fig. {{ d.fig_recall }}. Recall of each department by language: the
+<figure><img src="{{ fig('s3_recall_heatmap') }}"><figcaption>Fig. 13. Recall of each department by language: the
 same health or entertainment message is found far less often in Uyghur.</figcaption></figure>
 </div>
 
 <table>
-<caption>Table 3. Fairness metrics, 95% paired-bootstrap CI [low, high], ± seed std. Baseline vs language-mean centring with α* = {{ s3.alpha_star }}.</caption>
-<tr><th>metric</th><th>definition</th><th>baseline</th><th>centred, α* = {{ s3.alpha_star }}</th></tr>
+<caption>Table 4. Fairness metrics, 95% paired-bootstrap CI [low, high], ± seed std; baseline vs language-mean centring (α* = {{ s3.alpha_star }}). Gaps are max − min over languages of accuracy, of recall (mean over departments) and of the share routed to a department (worst department); 0 = equal.</caption>
+<tr><th>metric</th><th>baseline</th><th>centred, α* = {{ s3.alpha_star }}</th></tr>
 {% for key, name, definition in d.fair_rows %}
-<tr><td>{{ name }}</td><td style="text-align:left">{{ definition }}</td><td>{{ d.fair[key].base }}</td><td>{{ d.fair[key].mit }}</td></tr>
+<tr><td>{{ name }}</td><td>{{ d.fair[key].base }}</td><td>{{ d.fair[key].mit }}</td></tr>
 {% endfor %}
 </table>
 <p>{{ d.s3_findings }}</p>
@@ -172,24 +171,26 @@ same health or entertainment message is found far less often in Uyghur.</figcapt
 "short" (≤ {{ s3.median_en_words | int }} English words) in every language or in none. {{ d.intersectional_text }}</p>
 <p><b>Proxy.</b> The router never receives a language column, but its input contains the language. {{ d.proxy_text }}</p>
 
-<div class="row">
-<figure style="flex: 1.9"><img src="{{ fig('s3_tradeoff') }}"><figcaption>Fig. {{ d.fig_tradeoff }}. Mitigation by language-mean
+<p><b>Model Card.</b> The one-page Model Card (<code>MODEL_CARD.md</code>, <code>report/model_card.pdf</code>) summarises
+intended use, out-of-scope uses, per-language test performance, the fairness metrics above and the monitoring plan.
+{{ d.policy_text }}</p>
+
+<div class="row keep">
+<figure style="flex: 1.35"><img src="{{ fig('s3_tradeoff') }}"><figcaption>Fig. 14. Mitigation by language-mean
 centring. Left: accuracy-vs-fairness trade-off curve (95% CIs). Right: who gains and who pays as α grows.</figcaption></figure>
 <div style="flex: 1">
 <p><b>Mitigation.</b> {{ d.mitigation_text }}</p>
 </div>
 </div>
-<p><b>Model Card.</b> The one-page Model Card (<code>MODEL_CARD.md</code>, <code>report/model_card.pdf</code>) summarises
-intended use, out-of-scope uses, per-language test performance, the fairness metrics above and the monitoring plan.
-{{ d.policy_text }}</p>
+
 
 <h2>5. Stage 4: from notebook to a monitored service</h2>
 <p><b>Service.</b> A FastAPI app (<code>src/voices/api</code>) exposes <code>GET /health</code> (status, model version,
 languages, departments) and <code>POST /predict</code>. Requests are validated by Pydantic: unknown fields, blank or
 over-long text (&gt; 2,000 characters) and unknown language codes are rejected with HTTP 422. A prediction returns the
 department, confidence, top-3 alternatives, the detected language and a <code>needs_human_review</code> flag with its
-reason: the router's confidence is below the threshold that keeps automatically routed messages ≥ 90% correct, or the
-language could not be identified (a typical sign of new slang or a new script). Every response carries a disclaimer.
+reason (confidence below the threshold that keeps automatic routing ≥ 90% correct, or an unidentified language), plus a
+disclaimer.
 <b>Packaging and CI.</b> The Docker image uses CPU-only PyTorch, bakes in the pinned encoder so the container starts
 offline, runs as a non-root user and has a health check. GitHub Actions runs three jobs: <code>ruff</code> lint and
 format check; {{ d.n_tests }} pytest tests (API contract and validation, language detection, loading of every
@@ -208,21 +209,21 @@ VAE/WGAN-GP and privacy checks); and a Docker build followed by a smoke test aga
 {% endfor %}
 </table>
 
-<p><b>Drift simulation.</b> Live traffic is simulated as weekly windows of {{ s4.window_size }} messages from the
+<p><b>Drift simulation.</b> Live traffic is simulated as weekly windows of {{ "{:,}".format(s4.window_size) }} messages drawn with replacement from the
 held-out half of the test split; the drifted share grows from 0 in week 1 to its maximum in week 8 (5 seeds). The
 monitor computes exactly what <code>python -m voices.monitor</code> computes on API logs: PSI of the routing confidence,
 of the department mix, of the detected-language mix and of five embedding principal components, plus a
 Bonferroni-corrected KS test. Thresholds were checked on 500 no-drift windows first: {{ d.null_sentence }}</p>
 
-<figure><img src="{{ fig('s4_drift') }}"><figcaption>Fig. {{ d.fig_drift }}. Weekly drift signals (top, mean of 5 seeds; dashed lines:
+<figure class="narrow80"><img src="{{ fig('s4_drift') }}"><figcaption>Fig. 15. Weekly drift signals (top, mean of 5 seeds; dashed lines:
 PSI 0.10 "investigate" and 0.25 "act") and routing accuracy measured on labels (bottom) under four scenarios.</figcaption></figure>
 
 <table>
-<caption>Table 6. When does the monitor react? First week with mean worst-signal PSI ≥ 0.10 / ≥ 0.25, and accuracy in weeks 1 and 8.</caption>
-<tr><th>scenario</th><th>what changes</th><th>PSI ≥ 0.10</th><th>PSI ≥ 0.25</th><th>accuracy week 1 → 8</th></tr>
+<caption>Table 6. When does the monitor react? First week (mean of 5 seeds) in which any signal exceeds its calibrated 99th percentile, or the worst PSI exceeds the textbook 0.10 / 0.25; accuracy in weeks 1 and 8 (needs labels).</caption>
+<tr><th>scenario</th><th>what changes</th><th>calibrated alarm</th><th>PSI ≥ 0.10</th><th>PSI ≥ 0.25</th><th>accuracy week 1 → 8</th></tr>
 {% for r in s4.detection %}
 <tr><td>{{ r.scenario }}</td><td>{{ d.scenario_text[r.scenario] }}</td>
-<td>{{ d.week(r.first_week_psi_warn) }}</td><td>{{ d.week(r.first_week_psi_alert) }}</td>
+<td><b>{{ d.week(r.first_week_calibrated) }}</b></td><td>{{ d.week(r.first_week_psi_warn) }}</td><td>{{ d.week(r.first_week_psi_alert) }}</td>
 <td>{{ r.accuracy_week1 | f(3) }} → {{ r.accuracy_week8 | f(3) }}</td></tr>
 {% endfor %}
 </table>
@@ -235,13 +236,12 @@ language community. Rolling back is one setting (<code>VOICES_MODEL_VERSION=v1</
 then moving the MLflow alias; the test suite checks that every registered version still loads. A rollback does
 not fix a change in the world (new slang, a new topic, a reorganisation): it buys time to label data and retrain.</p>
 
-<h2 class="page-break">6. Stage 5a. Case study: Microsoft Tay (2016)</h2>
+<h2>6. Stage 5a. Case study: Microsoft Tay (2016)</h2>
 <p><b>What happened.</b> On 23 March 2016 Microsoft launched Tay, a Twitter chatbot designed to talk like an American
 teenager and to learn from the conversations it had. Within about sixteen hours users had taught it to post racist,
-sexist and conspiratorial messages, partly through a "repeat after me" feature that made it echo whatever it was sent,
-and Microsoft took it offline. In a blog post two days later, Peter Lee of Microsoft Research wrote that "a coordinated
+sexist and conspiratorial messages, partly through a "repeat after me" feature, and Microsoft took it offline. In a blog post two days later, Peter Lee of Microsoft Research wrote that "a coordinated
 attack by a subset of people exploited a vulnerability in Tay", and noted that XiaoIce, a similar chatbot used by about
-40 million people in China, had not met the same fate. A brief accidental reactivation a week later went wrong again.</p>
+40 million people in China, had not met the same fate. </p>
 
 <p><b>Why it failed, in the terms of this project.</b></p>
 <ol>
@@ -250,29 +250,27 @@ distribution: a coordinated group became its labeller. The router in this projec
 needs a human-labelled sample, a per-language audit and an explicit promotion in the registry, and it can be rolled
 back with one setting (Section 5).</li>
 <li><b>Drift that monitoring only partly sees.</b> Tay met new vocabulary, new topics and an adversarial audience
-within hours. In my simulation the input monitor flagged new script and slang in week {{ d.detect["new script & slang"] }}
-and a new topic in week {{ d.detect["new topic"] }}, but the department merger, where the inputs stay the same and only
+within hours. In my simulation the input monitor flagged new script and slang in {{ d.detect["new script & slang"] }}
+and a new topic in {{ d.detect["new topic"] }}, but the department merger, where the inputs stay the same and only
 their correct handling changes, never raised an alert while accuracy fell from {{ d.merger_acc1 }} to {{ d.merger_acc8 }}.
-Harmful <i>outputs</i> produced from normal-looking inputs are this kind of change: input statistics stay calm. Only
-people reading a sample of the outputs, or a labelled audit, notice it. For Tay that sample was the public timeline.</li>
+Harmful <i>outputs</i> from normal-looking inputs are this kind of change: only people reading a sample of the outputs
+notice it. For Tay that sample was the public timeline.</li>
 <li><b>Echoing the input.</b> "Repeat after me" made Tay a copying machine. Stage 2 measures the same failure for a
 generator: the copying control is caught by the privacy check (membership-inference AUC {{ d.mia_copy }}), while the
 VAE and WGAN-GP samples are not near-copies (AUC {{ d.mia_vae }} and {{ d.mia_gan }}).</li>
 <li><b>The same design, different communities, different outcomes.</b> Tay and XiaoIce shared a company and an idea;
 the audiences they met made the difference. In this project one router, trained on the same sentences in six
 languages, routes {{ d.best_lang_name }} messages correctly {{ d.best_lang_acc }} of the time and {{ d.worst_lang_name }}
-messages {{ d.worst_lang_acc }} of the time. An average over languages would hide that, just as Tay's English-language
-launch could not be predicted from XiaoIce's record in China.</li>
+messages {{ d.worst_lang_acc }} of the time. An average over languages would hide that.</li>
 </ol>
 <p><b>What I take from it.</b> A deployment plan has to say who can change the model, how fast a bad change can be
-undone and which failures the monitoring cannot see. That is why the router only suggests a queue, sends uncertain
-messages to a person, logs no message text, is evaluated separately for every language before a release, and why a
-PSI alarm in my plan starts an investigation rather than proving what changed. Tay's failure was not a lack of
+undone and which failures the monitoring cannot see. That is why my router only suggests a queue, sends uncertain
+messages to a person, logs no text and is audited per language before every release. Tay's failure was not a lack of
 accuracy; it was the absence of a human between the model's learning and its audience.</p>
 
 <h2>7. Stage 5b. Essay: my project in 2030</h2>
-<p><b>Foundation models.</b> In 2030 a city would not train a logistic regression on a sentence encoder from 2021;
-it would prompt or fine-tune a multilingual foundation model, perhaps a Kazakh-centred one built in the country.
+<p><b>Foundation models.</b> In 2030 a city would prompt or fine-tune a multilingual foundation model, perhaps a
+Kazakh-centred one built in the country, rather than train a classifier on a 2021 sentence encoder.
 The main lesson of this project still applies: a multilingual representation organises languages before meaning
 when it has not been aligned on them ({{ d.essay_evidence }}). A larger model narrows the gap for well-resourced
 languages first; nothing guarantees it does so for Uyghur. The audit I would keep is the one a parallel corpus

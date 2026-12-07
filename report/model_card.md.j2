@@ -38,10 +38,10 @@ identification is correct for {{ m2.test_language_id_accuracy | pct(1) }} of tes
 
 | metric | baseline | with centring (alpha = {{ s3.alpha_star }}) |
 |---|---|---|
-| accuracy parity gap (max - min over languages) | {{ d.fair.acc_gap.base }} | {{ d.fair.acc_gap.mit }} |
-| equal-opportunity gap (recall, mean over departments) | {{ d.fair.eo_gap.base }} | {{ d.fair.eo_gap.mit }} |
-| routing-rate gap (max over departments) | {{ d.fair.dp_gap.base }} | {{ d.fair.dp_gap.mit }} |
-| all six translations routed identically | {{ d.fair.cf_all_agree.base }} | {{ d.fair.cf_all_agree.mit }} |
+| accuracy parity gap (max - min over languages) | {{ d.fair.acc_gap.base_txt }} | {{ d.fair.acc_gap.mit_txt }} |
+| equal-opportunity gap (recall, mean over departments) | {{ d.fair.eo_gap.base_txt }} | {{ d.fair.eo_gap.mit_txt }} |
+| routing-rate gap (max over departments) | {{ d.fair.dp_gap.base_txt }} | {{ d.fair.dp_gap.mit_txt }} |
+| all six translations routed identically | {{ d.fair.cf_all_agree.base_txt }} | {{ d.fair.cf_all_agree.mit_txt }} |
 
 Worst intersectional subgroup: **{{ s3.intersectional_worst.language }}, {{ s3.intersectional_worst.length }}
 messages**, accuracy {{ s3.intersectional_worst.accuracy | f(3) }} [{{ s3.intersectional_worst.ci_low | f(3) }},
@@ -56,7 +56,7 @@ API returns a disclaimer with every prediction.
 
 **Caveats and monitoring.** Informal Latin spelling of Kazakh and Russian, new topics and changes in how
 departments are organised are not covered by the training data. A weekly job computes PSI and KS on prediction
-logs (`python -m voices.monitor`); in simulation it flagged new script/slang by week
-{{ d.detect["new script & slang"] }} and a new topic by week {{ d.detect["new topic"] }}, but **not** a
+logs (`python -m voices.monitor`); in simulation it flagged new script/slang by
+{{ d.detect["new script & slang"] }} and a new topic by {{ d.detect["new topic"] }}, but **not** a
 department merger, which only a labelled audit sample reveals. Rollback to {{ v1.version }} takes one setting
 (`VOICES_MODEL_VERSION=v1`) and is described in the README.

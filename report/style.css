@@ -3,7 +3,7 @@
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body {
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  font-size: 9.4pt; line-height: 1.38; color: #191919; margin: 0;
+  font-size: 9.1pt; line-height: 1.33; color: #191919; margin: 0;
 }
 h1 { font-size: 15pt; margin: 0 0 2pt 0; letter-spacing: -0.2px; }
 .subtitle { color: #555; font-size: 9pt; margin-bottom: 6pt; }
@@ -23,6 +23,7 @@ figure { margin: 3pt 0 5pt 0; break-inside: avoid; }
 figure img { width: 100%; display: block; }
 figcaption { font-size: 8pt; color: #555; margin-top: 2pt; line-height: 1.3; }
 .row { display: flex; gap: 8pt; align-items: flex-start; }
+.keep { break-inside: avoid; }
 .row > figure, .row > div { flex: 1 1 0; min-width: 0; }
 table { border-collapse: collapse; width: 100%; font-size: 8pt; margin: 2pt 0 5pt 0; break-inside: avoid; }
 th, td { padding: 1.6pt 4pt; text-align: right; border-bottom: 0.4pt solid #e2e2e2; font-variant-numeric: tabular-nums; }
@@ -31,7 +32,10 @@ td:first-child, th:first-child { text-align: left; }
 caption { caption-side: top; text-align: left; font-size: 8pt; color: #555; padding-bottom: 2pt; }
 .small { font-size: 8pt; color: #555; }
 .page-break { break-before: page; }
-.refs li { font-size: 7.8pt; margin-bottom: 1pt; }
+.narrow figure, figure.narrow { width: 86%; margin-left: auto; margin-right: auto; }
+figure.narrow80 { width: 78%; margin-left: auto; margin-right: auto; }
+small { font-size: 85%; color: #666; white-space: nowrap; }
+.refs li { font-size: 7.5pt; margin-bottom: 0; }
 code { font-family: Consolas, "Courier New", monospace; font-size: 8.3pt; background: #f4f4f4; padding: 0 2pt; }
 .two-col { column-count: 2; column-gap: 12pt; }
 .two-col p { text-align: left; }
