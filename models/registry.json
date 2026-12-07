@@ -1,0 +1,8 @@
+{
+  "production": "v2",
+  "previous": "v1",
+  "versions": {
+    "v1": "baseline router, no mitigation",
+    "v2": "language-mean centring, alpha=2.0 (Stage 3 mitigation)"
+  }
+}

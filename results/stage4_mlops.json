@@ -1,0 +1,429 @@
+{
+  "C": 1,
+  "alpha": 2.0,
+  "versions": {
+    "v1": {
+      "version": "v1",
+      "package_version": "1.0.0",
+      "created_utc": "2026-12-07",
+      "encoder": {
+        "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+        "dim": 384
+      },
+      "topics": [
+        "science/technology",
+        "travel",
+        "politics",
+        "sports",
+        "health",
+        "entertainment",
+        "geography"
+      ],
+      "departments": {
+        "science/technology": "Digital Services & Innovation",
+        "travel": "Transport & Tourism",
+        "politics": "Public Administration",
+        "sports": "Sports & Youth",
+        "health": "Public Health",
+        "entertainment": "Culture & Events",
+        "geography": "Urban Planning & Environment"
+      },
+      "languages": [
+        "en",
+        "ru",
+        "tr",
+        "kk",
+        "uz",
+        "ug"
+      ],
+      "centering_alpha": 0.0,
+      "router": {
+        "type": "LogisticRegression",
+        "C": 1
+      },
+      "review_threshold": 0.5954210758209229,
+      "review_target_precision": 0.9,
+      "language_identifier": "character 1-3-gram TF-IDF + logistic regression, trained on the same texts",
+      "language_confidence_threshold": 0.5,
+      "training_data": {
+        "dataset": "Davlan/sib200",
+        "revision": "38977a667f6fc264d5c26ec57a01e16db040b358",
+        "rows": 4800,
+        "fingerprint": "fbf52165bb6569e0"
+      },
+      "metrics": {
+        "test_accuracy": 0.7401960784313726,
+        "test_accuracy_by_language": {
+          "en": 0.8725490196078431,
+          "ru": 0.8725490196078431,
+          "tr": 0.8823529411764706,
+          "kk": 0.6519607843137255,
+          "uz": 0.6617647058823529,
+          "ug": 0.5
+        },
+        "test_accuracy_gap": 0.38235294117647056,
+        "test_language_id_accuracy": 1.0,
+        "auto_routed_share": 0.6176470588235294,
+        "auto_routed_accuracy": 0.9126984126984127,
+        "human_review_share_by_language": {
+          "en": 0.17647058823529416,
+          "ru": 0.1470588235294118,
+          "tr": 0.1568627450980392,
+          "kk": 0.6274509803921569,
+          "uz": 0.4117647058823529,
+          "ug": 0.7745098039215687
+        }
+      },
+      "notes": "baseline router, no mitigation"
+    },
+    "v2": {
+      "version": "v2",
+      "package_version": "1.0.0",
+      "created_utc": "2026-12-07",
+      "encoder": {
+        "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+        "dim": 384
+      },
+      "topics": [
+        "science/technology",
+        "travel",
+        "politics",
+        "sports",
+        "health",
+        "entertainment",
+        "geography"
+      ],
+      "departments": {
+        "science/technology": "Digital Services & Innovation",
+        "travel": "Transport & Tourism",
+        "politics": "Public Administration",
+        "sports": "Sports & Youth",
+        "health": "Public Health",
+        "entertainment": "Culture & Events",
+        "geography": "Urban Planning & Environment"
+      },
+      "languages": [
+        "en",
+        "ru",
+        "tr",
+        "kk",
+        "uz",
+        "ug"
+      ],
+      "centering_alpha": 2.0,
+      "router": {
+        "type": "LogisticRegression",
+        "C": 1
+      },
+      "review_threshold": 0.5873997807502747,
+      "review_target_precision": 0.9,
+      "language_identifier": "character 1-3-gram TF-IDF + logistic regression, trained on the same texts",
+      "language_confidence_threshold": 0.5,
+      "training_data": {
+        "dataset": "Davlan/sib200",
+        "revision": "38977a667f6fc264d5c26ec57a01e16db040b358",
+        "rows": 4800,
+        "fingerprint": "fbf52165bb6569e0"
+      },
+      "metrics": {
+        "test_accuracy": 0.7696078431372549,
+        "test_accuracy_by_language": {
+          "en": 0.8725490196078431,
+          "ru": 0.8725490196078431,
+          "tr": 0.8725490196078431,
+          "kk": 0.7401960784313726,
+          "uz": 0.6862745098039216,
+          "ug": 0.5735294117647058
+        },
+        "test_accuracy_gap": 0.2990196078431373,
+        "test_language_id_accuracy": 1.0,
+        "auto_routed_share": 0.6405228758169934,
+        "auto_routed_accuracy": 0.9183673469387755,
+        "human_review_share_by_language": {
+          "en": 0.21078431372549022,
+          "ru": 0.17647058823529416,
+          "tr": 0.1568627450980392,
+          "kk": 0.5147058823529411,
+          "uz": 0.38725490196078427,
+          "ug": 0.7107843137254901
+        }
+      },
+      "notes": "language-mean centring, alpha=2.0 (Stage 3 mitigation)"
+    }
+  },
+  "mlflow_registered_versions": {
+    "v1": 7,
+    "v2": 8
+  },
+  "pytest_summary": "\u001b[32m\u001b[32m\u001b[1m45 passed\u001b[0m, \u001b[33m4 deselected\u001b[0m\u001b[32m in 14.16s\u001b[0m\u001b[0m",
+  "null_calibration": [
+    {
+      "signal": "psi_confidence",
+      "median": 0.059008613805647946,
+      "q95": 0.08467575509069919,
+      "q99": 0.09625757576290385,
+      "false_alarm_rate_at_0.10": 0.004,
+      "false_alarm_rate_at_0.25": 0.0
+    },
+    {
+      "signal": "psi_department",
+      "median": 0.08465618814258434,
+      "q95": 0.11451877020126988,
+      "q99": 0.13050551850825423,
+      "false_alarm_rate_at_0.10": 0.186,
+      "false_alarm_rate_at_0.25": 0.0
+    },
+    {
+      "signal": "psi_language",
+      "median": 0.0041413176166163485,
+      "q95": 0.010998135586851584,
+      "q99": 0.016992789572831127,
+      "false_alarm_rate_at_0.10": 0.0,
+      "false_alarm_rate_at_0.25": 0.0
+    },
+    {
+      "signal": "psi_pcs",
+      "median": 0.0685691503424938,
+      "q95": 0.0817564175295603,
+      "q99": 0.08645358095578007,
+      "false_alarm_rate_at_0.10": 0.0,
+      "false_alarm_rate_at_0.25": 0.0
+    }
+  ],
+  "null_calibration_window300": [
+    {
+      "signal": "psi_confidence",
+      "median": 0.08029245616596978,
+      "q95": 0.13566362233197343,
+      "q99": 0.16963835099998606,
+      "false_alarm_rate_at_0.10": 0.28,
+      "false_alarm_rate_at_0.25": 0.0
+    },
+    {
+      "signal": "psi_department",
+      "median": 0.09619728693840382,
+      "q95": 0.1629064403035824,
+      "q99": 0.19613690276156187,
+      "false_alarm_rate_at_0.10": 0.45,
+      "false_alarm_rate_at_0.25": 0.0
+    },
+    {
+      "signal": "psi_language",
+      "median": 0.014410112532356335,
+      "q95": 0.038262400191372496,
+      "q99": 0.05317312589041347,
+      "false_alarm_rate_at_0.10": 0.0,
+      "false_alarm_rate_at_0.25": 0.0
+    },
+    {
+      "signal": "psi_pcs",
+      "median": 0.08949856364731848,
+      "q95": 0.11825128331368859,
+      "q99": 0.13087346585112836,
+      "false_alarm_rate_at_0.10": 0.292,
+      "false_alarm_rate_at_0.25": 0.0
+    }
+  ],
+  "ks_false_alarm_rate": 0.52,
+  "window_size": 1000,
+  "detection": [
+    {
+      "scenario": "no drift",
+      "first_week_calibrated": NaN,
+      "first_week_psi_warn": NaN,
+      "first_week_psi_alert": NaN,
+      "first_week_ks_p<0.01": NaN,
+      "accuracy_week1": 0.7308,
+      "accuracy_week8": 0.7322,
+      "max_worst_psi_week8": 0.08055798437940906
+    },
+    {
+      "scenario": "new script & slang",
+      "first_week_calibrated": 5.0,
+      "first_week_psi_warn": 8.0,
+      "first_week_psi_alert": NaN,
+      "first_week_ks_p<0.01": 3.0,
+      "accuracy_week1": 0.7336,
+      "accuracy_week8": 0.6946,
+      "max_worst_psi_week8": 0.10295057318951115
+    },
+    {
+      "scenario": "new topic",
+      "first_week_calibrated": 2.0,
+      "first_week_psi_warn": 1.0,
+      "first_week_psi_alert": 6.0,
+      "first_week_ks_p<0.01": 1.0,
+      "accuracy_week1": 0.7572,
+      "accuracy_week8": 0.3014,
+      "max_worst_psi_week8": 0.4095227025994612
+    },
+    {
+      "scenario": "department merger",
+      "first_week_calibrated": NaN,
+      "first_week_psi_warn": 5.0,
+      "first_week_psi_alert": NaN,
+      "first_week_ks_p<0.01": 1.0,
+      "accuracy_week1": 0.7448,
+      "accuracy_week8": 0.5024,
+      "max_worst_psi_week8": 0.08312238857319212
+    }
+  ],
+  "drift_week8": {
+    "no drift": {
+      "psi_confidence": {
+        "mean": 0.05393756366246953,
+        "std": 0.011366839292924891,
+        "n": 5
+      },
+      "psi_department": {
+        "mean": 0.07816742849123617,
+        "std": 0.012942891353978992,
+        "n": 5
+      },
+      "psi_language": {
+        "mean": 0.006010896895402398,
+        "std": 0.0047838422925747205,
+        "n": 5
+      },
+      "psi_pcs": {
+        "mean": 0.06600183202704432,
+        "std": 0.007443091603600654,
+        "n": 5
+      },
+      "ks_p": {
+        "mean": 0.0450248708948493,
+        "std": 0.03879089746052695,
+        "n": 5
+      },
+      "accuracy": {
+        "mean": 0.7322,
+        "std": 0.012930583900195702,
+        "n": 5
+      }
+    },
+    "new script & slang": {
+      "psi_confidence": {
+        "mean": 0.08045173640334786,
+        "std": 0.006434792950021312,
+        "n": 5
+      },
+      "psi_department": {
+        "mean": 0.09968598891644131,
+        "std": 0.011861938784060897,
+        "n": 5
+      },
+      "psi_language": {
+        "mean": 0.03418555412055622,
+        "std": 0.01374064290896561,
+        "n": 5
+      },
+      "psi_pcs": {
+        "mean": 0.09037346253874153,
+        "std": 0.007367849820575148,
+        "n": 5
+      },
+      "ks_p": {
+        "mean": 2.2312690771286724e-05,
+        "std": 3.0470660404549858e-05,
+        "n": 5
+      },
+      "accuracy": {
+        "mean": 0.6946,
+        "std": 0.012280065146406961,
+        "n": 5
+      }
+    },
+    "new topic": {
+      "psi_confidence": {
+        "mean": 0.4095227025994612,
+        "std": 0.0446187715181845,
+        "n": 5
+      },
+      "psi_department": {
+        "mean": 0.1840804219987595,
+        "std": 0.012420920839734027,
+        "n": 5
+      },
+      "psi_language": {
+        "mean": 0.004134745771947677,
+        "std": 0.0015977248537718748,
+        "n": 5
+      },
+      "psi_pcs": {
+        "mean": 0.19010727618508266,
+        "std": 0.011839249877762,
+        "n": 5
+      },
+      "ks_p": {
+        "mean": 4.827908273684345e-10,
+        "std": 9.960984180642238e-10,
+        "n": 5
+      },
+      "accuracy": {
+        "mean": 0.3014,
+        "std": 0.00864869932417587,
+        "n": 5
+      }
+    },
+    "department merger": {
+      "psi_confidence": {
+        "mean": 0.06601452684306877,
+        "std": 0.009469161881271492,
+        "n": 5
+      },
+      "psi_department": {
+        "mean": 0.07677112482690977,
+        "std": 0.010788636004049038,
+        "n": 5
+      },
+      "psi_language": {
+        "mean": 0.0038594739286975247,
+        "std": 0.0034661306545426675,
+        "n": 5
+      },
+      "psi_pcs": {
+        "mean": 0.07428453425679934,
+        "std": 0.012786879299613939,
+        "n": 5
+      },
+      "ks_p": {
+        "mean": 0.019737054633151275,
+        "std": 0.02289356597014031,
+        "n": 5
+      },
+      "accuracy": {
+        "mean": 0.5024,
+        "std": 0.026140007651108296,
+        "n": 5
+      }
+    }
+  },
+  "slang_examples": [
+    {
+      "variant": "kk-latin",
+      "text": "Tura 11:00-den keiin ereuilshiler Uaitholldaghy soltustik zhengil arba zholyndaghy zhol qozghalysyn bogedi."
+    },
+    {
+      "variant": "kk-latin",
+      "text": "Sondai-aq arbir shou kitaphanagha barghandarynda balalar izdeui kerek kitaptar turaly usynystardy beretin."
+    },
+    {
+      "variant": "kk-latin",
+      "text": "2 saghattyq bayandamasynda ol bylai dedi: «Bugingi kuni Apple telefondy qaita oilap tabaiyn dep zhatyr. Biz bugin tarihty zhasamaqpyz»."
+    },
+    {
+      "variant": "kk-latin",
+      "text": "Maruchidor ekinshi oryndy alghan Nozadan alty upai zhoghary zhinap turnir kestesining eng zhogharysynda marege zhetti."
+    },
+    {
+      "variant": "kk-latin",
+      "text": "Qosymsha 300 adam tolyp ketuding aldyn alu ushin 1300 vagon satyp alu qazhettiligin tughyzady."
+    },
+    {
+      "variant": "kk-latin",
+      "text": "Ushinshisinde Gamlin zhiyrma upai artta, biraq Boierden bes upai alda. Kane zhane Trueks kishi saikesinshe 2220 zhane 2207 upaimen besinshi zhane altynshy."
+    }
+  ]
+}

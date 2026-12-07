@@ -1,0 +1,10 @@
+{
+  "q99": {
+    "psi_confidence": 0.0963,
+    "psi_department": 0.1305,
+    "psi_language": 0.017,
+    "psi_embedding_pc_mean": 0.0865
+  },
+  "window": 1000,
+  "calibrated_on": "500 no-drift windows drawn from the held-out half of the test split"
+}
