@@ -29,3 +29,6 @@ pythonpath = ["src"]
 markers = ["slow: uses the real sentence encoder (downloads about 470 MB); run with RUN_SLOW=1"]
 addopts = "-ra"
 filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
+
+[tool.ruff.lint.per-file-ignores]
+"report/derive.py" = ["E501"]  # report prose in f-strings

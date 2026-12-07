@@ -1,6 +1,9 @@
+import json
+
 import numpy as np
 
 from voices.drift import DriftMonitor, ks_min_pvalue, psi, psi_categorical
+from voices.monitor import apply_calibrated_thresholds
 
 
 def test_psi_is_near_zero_for_same_distribution():
@@ -45,3 +48,19 @@ def test_monitor_levels():
         rng.uniform(size=2000) ** 4, np.array(["x"] * 2000), rng.choice(langs, 2000), rng.normal(size=(2000, 3))
     )
     assert storm["level"] == "alert"
+
+
+def test_calibrated_thresholds_replace_the_generic_rule(tmp_path):
+    path = tmp_path / "alarm_thresholds.json"
+    path.write_text(json.dumps({"q99": {"psi_department": 0.13, "psi_language": 0.02}}), encoding="utf-8")
+    # department PSI of 0.11 is ordinary noise for this signal, a language PSI of 0.05 is not
+    quiet = {"psi_department": 0.11, "psi_language": 0.01, "level": "warn"}
+    apply_calibrated_thresholds(quiet, path)
+    assert quiet["level"] == "ok"
+    shifted = {"psi_department": 0.11, "psi_language": 0.05, "level": "ok"}
+    apply_calibrated_thresholds(shifted, path)
+    assert shifted["level"] == "warn" and shifted["signals_above_threshold"] == ["psi_language"]
+    apply_calibrated_thresholds(report := {"psi_department": 0.3, "psi_language": 0.0}, path)
+    assert report["level"] == "alert"
+    apply_calibrated_thresholds(untouched := {"level": "warn"}, tmp_path / "missing.json")
+    assert untouched["level"] == "warn"

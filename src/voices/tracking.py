@@ -6,6 +6,7 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db     # browse runs at http://12
 from __future__ import annotations
 
 import json
+import re
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -54,7 +55,8 @@ def stage_run(name: str, params: dict | None = None):
 
 
 def log_metrics_dict(mlflow, metrics: dict) -> None:
-    flat = {k.replace("/", "_"): float(v) for k, v in _flatten(metrics).items()}
+    # MLflow accepts only ASCII letters, digits and _-. / in metric names ("control: copies" -> "control__copies")
+    flat = {re.sub(r"[^0-9A-Za-z_.\- ]", "_", k): float(v) for k, v in _flatten(metrics).items()}
     if flat:
         mlflow.log_metrics(flat)
 
