@@ -1,0 +1,14 @@
+# Serving image only (torch==2.15.0 CPU is installed separately in the Dockerfile).
+# scikit-learn must match the version the routers were pickled with.
+numpy==2.5.5
+scikit-learn==1.9.1
+joblib==1.6.0
+sentence-transformers==6.3.0
+transformers==5.26.0
+tokenizers==0.23.3
+huggingface_hub==2.6.0
+safetensors==0.8.0
+fastapi==0.165.1
+starlette==1.10.0
+uvicorn==0.55.0
+pydantic==2.14.4
