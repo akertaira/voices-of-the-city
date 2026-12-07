@@ -1,0 +1,48 @@
+@page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 9.4pt; line-height: 1.38; color: #191919; margin: 0;
+}
+h1 { font-size: 15pt; margin: 0 0 2pt 0; letter-spacing: -0.2px; }
+.subtitle { color: #555; font-size: 9pt; margin-bottom: 6pt; }
+h2 {
+  font-size: 11pt; margin: 9pt 0 3pt 0; padding-bottom: 1.5pt;
+  border-bottom: 0.6pt solid #c2c2c2; break-after: avoid;
+}
+h3 { font-size: 9.8pt; margin: 6pt 0 2pt 0; break-after: avoid; }
+p { margin: 0 0 4.5pt 0; text-align: justify; hyphens: auto; }
+ul, ol { margin: 0 0 4.5pt 0; padding-left: 14pt; }
+li { margin-bottom: 1.5pt; }
+.thesis {
+  border-left: 2.5pt solid #257de0; background: #f3f8fe; padding: 4pt 8pt; margin: 4pt 0 6pt 0;
+}
+.verdict { border-left: 2.5pt solid #666; background: #f6f6f6; padding: 4pt 8pt; margin: 4pt 0 6pt 0; }
+figure { margin: 3pt 0 5pt 0; break-inside: avoid; }
+figure img { width: 100%; display: block; }
+figcaption { font-size: 8pt; color: #555; margin-top: 2pt; line-height: 1.3; }
+.row { display: flex; gap: 8pt; align-items: flex-start; }
+.row > figure, .row > div { flex: 1 1 0; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 8pt; margin: 2pt 0 5pt 0; break-inside: avoid; }
+th, td { padding: 1.6pt 4pt; text-align: right; border-bottom: 0.4pt solid #e2e2e2; font-variant-numeric: tabular-nums; }
+th { border-bottom: 0.8pt solid #999; font-weight: 600; background: #fafafa; }
+td:first-child, th:first-child { text-align: left; }
+caption { caption-side: top; text-align: left; font-size: 8pt; color: #555; padding-bottom: 2pt; }
+.small { font-size: 8pt; color: #555; }
+.page-break { break-before: page; }
+.refs li { font-size: 7.8pt; margin-bottom: 1pt; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 8.3pt; background: #f4f4f4; padding: 0 2pt; }
+.two-col { column-count: 2; column-gap: 12pt; }
+.two-col p { text-align: left; }
+.kpi { display: flex; gap: 6pt; margin: 3pt 0 6pt 0; }
+.kpi div { flex: 1; border: 0.5pt solid #ddd; border-radius: 3pt; padding: 3pt 6pt; }
+.kpi b { display: block; font-size: 12pt; }
+.kpi span { font-size: 7.6pt; color: #555; }
+
+/* one-page Model Card rendered from MODEL_CARD.md */
+body.card { font-size: 8.5pt; line-height: 1.32; }
+body.card h1 { font-size: 13pt; margin-bottom: 3pt; }
+body.card p { margin: 0 0 4pt 0; text-align: left; }
+body.card table { font-size: 7.6pt; margin: 1pt 0 4pt 0; }
+body.card em { color: #555; }
