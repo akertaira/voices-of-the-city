@@ -1,0 +1,1247 @@
+{
+  "trtr_acc": 0.7271241830065359,
+  "real_reference": {
+    "fed": {
+      "mean": 0.10638416195554587,
+      "std": 0.0013354805021527291,
+      "n": 5
+    },
+    "precision": {
+      "mean": 0.7168300653594771,
+      "std": 0.011091269288591598,
+      "n": 5
+    },
+    "recall": {
+      "mean": 0.918954248366013,
+      "std": 0.004526763129802335,
+      "n": 5
+    },
+    "density": {
+      "mean": 0.6195424836601308,
+      "std": 0.015052469923035475,
+      "n": 5
+    },
+    "coverage": {
+      "mean": 0.7697712418300653,
+      "std": 0.008137189279731224,
+      "n": 5
+    },
+    "c2st_auc": {
+      "mean": 0.6254054263317527,
+      "std": 0.01663631607317916,
+      "n": 5
+    },
+    "lang_tvd": {
+      "mean": 0.019607843137254912,
+      "std": 0.007465550197098465,
+      "n": 5
+    },
+    "nn_distinct": {
+      "mean": 0.5947712418300654,
+      "std": 0.0,
+      "n": 5
+    },
+    "tstr_acc": {
+      "mean": 0.7271241830065359,
+      "std": 0.0,
+      "n": 5
+    },
+    "dcr_median_synthetic": {
+      "mean": 0.3494044244289398,
+      "std": 0.0,
+      "n": 5
+    },
+    "dcr_median_holdout": {
+      "mean": 0.3425382673740387,
+      "std": 0.0,
+      "n": 5
+    },
+    "share_closer_than_holdout_p5": {
+      "mean": 0.03535353535353535,
+      "std": 0.0,
+      "n": 5
+    },
+    "share_near_copies_cos_gt_0.95": {
+      "mean": 0.17845117845117844,
+      "std": 0.0,
+      "n": 5
+    },
+    "mia_auc": {
+      "mean": 0.48889046227145166,
+      "std": 6.206335383118183e-17,
+      "n": 5
+    }
+  },
+  "beta_sweep": {
+    "0.25": {
+      "recon_mse": {
+        "mean": 0.4026540219783783,
+        "std": 0.001036726467100442,
+        "n": 5
+      },
+      "kl": {
+        "mean": 49.992899322509764,
+        "std": 0.5908950776621558,
+        "n": 5
+      },
+      "active_units": {
+        "mean": 32.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "latent_lang_probe": {
+        "mean": 0.5650326797385621,
+        "std": 0.007996525688393537,
+        "n": 5
+      },
+      "dev_fed": {
+        "mean": 0.29705345987207854,
+        "std": 0.01284849628244272,
+        "n": 5
+      },
+      "fed": {
+        "mean": 0.23202898723915721,
+        "std": 0.014205849375702904,
+        "n": 5
+      },
+      "coverage": {
+        "mean": 0.3245098039215686,
+        "std": 0.005431624228298903,
+        "n": 5
+      },
+      "lang_tvd": {
+        "mean": 0.3575368521160247,
+        "std": 0.02626763497106012,
+        "n": 5
+      },
+      "tstr_acc": {
+        "mean": 0.5387254901960784,
+        "std": 0.019740158140034426,
+        "n": 5
+      },
+      "mia_auc": {
+        "mean": 0.5672392030992139,
+        "std": 0.0021041821173731195,
+        "n": 5
+      }
+    },
+    "0.5": {
+      "recon_mse": {
+        "mean": 0.40408292412757874,
+        "std": 0.0011908092085955615,
+        "n": 5
+      },
+      "kl": {
+        "mean": 37.00648498535156,
+        "std": 0.6531331920241924,
+        "n": 5
+      },
+      "active_units": {
+        "mean": 32.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "latent_lang_probe": {
+        "mean": 0.5668300653594771,
+        "std": 0.006771688165066021,
+        "n": 5
+      },
+      "dev_fed": {
+        "mean": 0.28075980828182906,
+        "std": 0.005412046191417666,
+        "n": 5
+      },
+      "fed": {
+        "mean": 0.21545395358023964,
+        "std": 0.00717994335875982,
+        "n": 5
+      },
+      "coverage": {
+        "mean": 0.3638888888888889,
+        "std": 0.010197701814790785,
+        "n": 5
+      },
+      "lang_tvd": {
+        "mean": 0.3039942938659058,
+        "std": 0.015070403793176475,
+        "n": 5
+      },
+      "tstr_acc": {
+        "mean": 0.57859477124183,
+        "std": 0.011027898710063388,
+        "n": 5
+      },
+      "mia_auc": {
+        "mean": 0.5718176103854127,
+        "std": 0.0030391730142843793,
+        "n": 5
+      }
+    },
+    "1": {
+      "recon_mse": {
+        "mean": 0.42073878049850466,
+        "std": 0.0023450333917625792,
+        "n": 5
+      },
+      "kl": {
+        "mean": 24.775212860107423,
+        "std": 0.25137235031913463,
+        "n": 5
+      },
+      "active_units": {
+        "mean": 32.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "latent_lang_probe": {
+        "mean": 0.5632352941176471,
+        "std": 0.004819569020834174,
+        "n": 5
+      },
+      "dev_fed": {
+        "mean": 0.26235235788301114,
+        "std": 0.008287447690052097,
+        "n": 5
+      },
+      "fed": {
+        "mean": 0.19696804941189278,
+        "std": 0.009278978642832916,
+        "n": 5
+      },
+      "coverage": {
+        "mean": 0.46830065359477124,
+        "std": 0.01944032471324008,
+        "n": 5
+      },
+      "lang_tvd": {
+        "mean": 0.30356633380884446,
+        "std": 0.03235153826106748,
+        "n": 5
+      },
+      "tstr_acc": {
+        "mean": 0.6594771241830066,
+        "std": 0.021595534316069018,
+        "n": 5
+      },
+      "mia_auc": {
+        "mean": 0.580966694016329,
+        "std": 0.006528608808351201,
+        "n": 5
+      }
+    },
+    "2": {
+      "recon_mse": {
+        "mean": 0.4692597210407257,
+        "std": 0.0029090487384548346,
+        "n": 5
+      },
+      "kl": {
+        "mean": 13.75803871154785,
+        "std": 0.2178755346885511,
+        "n": 5
+      },
+      "active_units": {
+        "mean": 31.4,
+        "std": 0.5477225575051661,
+        "n": 5
+      },
+      "latent_lang_probe": {
+        "mean": 0.5437908496732027,
+        "std": 0.015312907428795167,
+        "n": 5
+      },
+      "dev_fed": {
+        "mean": 0.2766256997094611,
+        "std": 0.008189916766721253,
+        "n": 5
+      },
+      "fed": {
+        "mean": 0.21102817707363092,
+        "std": 0.01223647016645391,
+        "n": 5
+      },
+      "coverage": {
+        "mean": 0.5980392156862745,
+        "std": 0.020579479931062104,
+        "n": 5
+      },
+      "lang_tvd": {
+        "mean": 0.3189253447456015,
+        "std": 0.013556864448231188,
+        "n": 5
+      },
+      "tstr_acc": {
+        "mean": 0.6934640522875816,
+        "std": 0.012582760332142775,
+        "n": 5
+      },
+      "mia_auc": {
+        "mean": 0.589590734058721,
+        "std": 0.004031898950959588,
+        "n": 5
+      }
+    },
+    "4": {
+      "recon_mse": {
+        "mean": 0.5441839098930359,
+        "std": 0.003122039786611171,
+        "n": 5
+      },
+      "kl": {
+        "mean": 6.71832914352417,
+        "std": 0.19630397001243435,
+        "n": 5
+      },
+      "active_units": {
+        "mean": 20.6,
+        "std": 2.5099800796022267,
+        "n": 5
+      },
+      "latent_lang_probe": {
+        "mean": 0.5181372549019607,
+        "std": 0.009232387638246181,
+        "n": 5
+      },
+      "dev_fed": {
+        "mean": 0.301017677498742,
+        "std": 0.01266667302931107,
+        "n": 5
+      },
+      "fed": {
+        "mean": 0.23869546924069004,
+        "std": 0.016893766271367627,
+        "n": 5
+      },
+      "coverage": {
+        "mean": 0.6905228758169935,
+        "std": 0.011429151643211429,
+        "n": 5
+      },
+      "lang_tvd": {
+        "mean": 0.310413694721826,
+        "std": 0.012182045041933657,
+        "n": 5
+      },
+      "tstr_acc": {
+        "mean": 0.7045751633986929,
+        "std": 0.0083637149621371,
+        "n": 5
+      },
+      "mia_auc": {
+        "mean": 0.6095405256729416,
+        "std": 0.011734319083214265,
+        "n": 5
+      }
+    },
+    "8": {
+      "recon_mse": {
+        "mean": 0.6563252568244934,
+        "std": 0.007683989350010404,
+        "n": 5
+      },
+      "kl": {
+        "mean": 2.5307217121124266,
+        "std": 0.17958123422288025,
+        "n": 5
+      },
+      "active_units": {
+        "mean": 13.0,
+        "std": 2.6457513110645907,
+        "n": 5
+      },
+      "latent_lang_probe": {
+        "mean": 0.4890522875816994,
+        "std": 0.006264800494340133,
+        "n": 5
+      },
+      "dev_fed": {
+        "mean": 0.4232943864778812,
+        "std": 0.026791009200393137,
+        "n": 5
+      },
+      "fed": {
+        "mean": 0.37306483108117894,
+        "std": 0.022811948380966982,
+        "n": 5
+      },
+      "coverage": {
+        "mean": 0.6872549019607843,
+        "std": 0.013989447577126776,
+        "n": 5
+      },
+      "lang_tvd": {
+        "mean": 0.33352353780313837,
+        "std": 0.024405816591718064,
+        "n": 5
+      },
+      "tstr_acc": {
+        "mean": 0.7181372549019608,
+        "std": 0.010220584969932042,
+        "n": 5
+      },
+      "mia_auc": {
+        "mean": 0.5825684557386118,
+        "std": 0.011691772296246223,
+        "n": 5
+      }
+    }
+  },
+  "beta_star": 1.0,
+  "models": {
+    "VAE (β=1)": {
+      "fed": {
+        "mean": 0.19696804941189278,
+        "std": 0.009278978642832916,
+        "n": 5
+      },
+      "precision": {
+        "mean": 0.6150326797385621,
+        "std": 0.010674200170313446,
+        "n": 5
+      },
+      "recall": {
+        "mean": 0.45996732026143794,
+        "std": 0.01863031740358069,
+        "n": 5
+      },
+      "coverage": {
+        "mean": 0.46830065359477124,
+        "std": 0.01944032471324008,
+        "n": 5
+      },
+      "c2st_auc": {
+        "mean": 0.9482456667307446,
+        "std": 0.00497541472051509,
+        "n": 5
+      },
+      "lang_tvd": {
+        "mean": 0.30356633380884446,
+        "std": 0.03235153826106748,
+        "n": 5
+      },
+      "nn_distinct": {
+        "mean": 0.6468954248366012,
+        "std": 0.012436025362408726,
+        "n": 5
+      },
+      "topic_fidelity": {
+        "mean": 0.7624821683309557,
+        "std": 0.030419710131358926,
+        "n": 5
+      },
+      "tstr_acc": {
+        "mean": 0.6594771241830066,
+        "std": 0.021595534316069018,
+        "n": 5
+      },
+      "dcr_median_synthetic": {
+        "mean": 0.35202314257621764,
+        "std": 0.004344668961096943,
+        "n": 5
+      },
+      "share_near_copies_cos_gt_0.95": {
+        "mean": 0.041417023300047554,
+        "std": 0.005822342591017082,
+        "n": 5
+      },
+      "mia_auc": {
+        "mean": 0.580966694016329,
+        "std": 0.006528608808351201,
+        "n": 5
+      },
+      "share_en": {
+        "mean": 0.005991440798858773,
+        "std": 0.003944163833253014,
+        "n": 5
+      },
+      "share_ru": {
+        "mean": 0.14645744174988112,
+        "std": 0.016972485304398238,
+        "n": 5
+      },
+      "share_tr": {
+        "mean": 0.04407988587731811,
+        "std": 0.01746783681753924,
+        "n": 5
+      },
+      "share_kk": {
+        "mean": 0.2949120304327152,
+        "std": 0.024864847153946937,
+        "n": 5
+      },
+      "share_uz": {
+        "mean": 0.2546837850689491,
+        "std": 0.01632863415868886,
+        "n": 5
+      },
+      "share_ug": {
+        "mean": 0.2538754160722777,
+        "std": 0.013416242533011685,
+        "n": 5
+      }
+    },
+    "WGAN-GP": {
+      "fed": {
+        "mean": 0.24879996736010557,
+        "std": 0.0037497461989961563,
+        "n": 5
+      },
+      "precision": {
+        "mean": 0.13790849673202615,
+        "std": 0.025044547861556934,
+        "n": 5
+      },
+      "recall": {
+        "mean": 0.42941176470588244,
+        "std": 0.011076213941230269,
+        "n": 5
+      },
+      "coverage": {
+        "mean": 0.11862745098039214,
+        "std": 0.014167241471629536,
+        "n": 5
+      },
+      "c2st_auc": {
+        "mean": 0.9931467330941091,
+        "std": 0.003627747913064662,
+        "n": 5
+      },
+      "lang_tvd": {
+        "mean": 0.16466951973371374,
+        "std": 0.01467705122291833,
+        "n": 5
+      },
+      "nn_distinct": {
+        "mean": 0.6225490196078431,
+        "std": 0.017369519301854017,
+        "n": 5
+      },
+      "topic_fidelity": {
+        "mean": 0.19714693295292443,
+        "std": 0.006752844669943946,
+        "n": 5
+      },
+      "tstr_acc": {
+        "mean": 0.2898692810457516,
+        "std": 0.012137234664087492,
+        "n": 5
+      },
+      "dcr_median_synthetic": {
+        "mean": 0.4486075222492218,
+        "std": 0.007832693252905273,
+        "n": 5
+      },
+      "share_near_copies_cos_gt_0.95": {
+        "mean": 0.003851640513552069,
+        "std": 0.005839308200859249,
+        "n": 5
+      },
+      "mia_auc": {
+        "mean": 0.5196160402661619,
+        "std": 0.0022769395002187015,
+        "n": 5
+      },
+      "share_en": {
+        "mean": 0.10760817879220161,
+        "std": 0.0197441664907044,
+        "n": 5
+      },
+      "share_ru": {
+        "mean": 0.15035663338088442,
+        "std": 0.015796528453447367,
+        "n": 5
+      },
+      "share_tr": {
+        "mean": 0.09186875891583453,
+        "std": 0.017773402983261733,
+        "n": 5
+      },
+      "share_kk": {
+        "mean": 0.2547788873038516,
+        "std": 0.03044784974952797,
+        "n": 5
+      },
+      "share_uz": {
+        "mean": 0.23889681407513078,
+        "std": 0.028546219411744112,
+        "n": 5
+      },
+      "share_ug": {
+        "mean": 0.156490727532097,
+        "std": 0.02181036595782543,
+        "n": 5
+      }
+    },
+    "control: collapsed": {
+      "fed": {
+        "mean": 0.8304269484424486,
+        "std": 0.00033867532945063423,
+        "n": 5
+      },
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "recall": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "coverage": {
+        "mean": 0.07761437908496732,
+        "std": 0.0014150741891902604,
+        "n": 5
+      },
+      "c2st_auc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "lang_tvd": {
+        "mean": 0.5793152639087019,
+        "std": 0.004382706812973672,
+        "n": 5
+      },
+      "nn_distinct": {
+        "mean": 0.011601307189542484,
+        "std": 0.00036537058455878946,
+        "n": 5
+      },
+      "topic_fidelity": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "tstr_acc": {
+        "mean": 0.6717320261437909,
+        "std": 0.0016743383604509575,
+        "n": 5
+      },
+      "dcr_median_synthetic": {
+        "mean": 0.20238277316093445,
+        "std": 0.00010534126312008944,
+        "n": 5
+      },
+      "share_near_copies_cos_gt_0.95": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "mia_auc": {
+        "mean": 0.5041643745784888,
+        "std": 0.0001698659688326652,
+        "n": 5
+      },
+      "share_en": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "share_ru": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "share_tr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "share_kk": {
+        "mean": 0.22667617689015693,
+        "std": 0.006006799747873632,
+        "n": 5
+      },
+      "share_uz": {
+        "mean": 0.0873514027579648,
+        "std": 0.004382706812973654,
+        "n": 5
+      },
+      "share_ug": {
+        "mean": 0.6859724203518783,
+        "std": 0.005438318004943723,
+        "n": 5
+      }
+    },
+    "control: copies": {
+      "fed": {
+        "mean": 0.10638287171927145,
+        "std": 0.0013340672783013943,
+        "n": 5
+      },
+      "precision": {
+        "mean": 0.7166666666666667,
+        "std": 0.010783075785553176,
+        "n": 5
+      },
+      "recall": {
+        "mean": 0.9191176470588236,
+        "std": 0.003514021759412864,
+        "n": 5
+      },
+      "coverage": {
+        "mean": 0.7694444444444444,
+        "std": 0.008692441881222498,
+        "n": 5
+      },
+      "c2st_auc": {
+        "mean": 0.6254870589303261,
+        "std": 0.016806085282907324,
+        "n": 5
+      },
+      "lang_tvd": {
+        "mean": 0.010603899191630994,
+        "std": 0.0008167172628301349,
+        "n": 5
+      },
+      "nn_distinct": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "topic_fidelity": {
+        "mean": 0.8686162624821684,
+        "std": 0.0004634709626633152,
+        "n": 5
+      },
+      "tstr_acc": {
+        "mean": 0.7266339869281045,
+        "std": 0.00044748574959572237,
+        "n": 5
+      },
+      "dcr_median_synthetic": {
+        "mean": 4.373788833618164e-05,
+        "std": 4.986882367933247e-08,
+        "n": 5
+      },
+      "share_near_copies_cos_gt_0.95": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "mia_auc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "share_en": {
+        "mean": 0.17608178792201618,
+        "std": 0.0008990808559766598,
+        "n": 5
+      },
+      "share_ru": {
+        "mean": 0.16419400855920113,
+        "std": 0.001242258723501006,
+        "n": 5
+      },
+      "share_tr": {
+        "mean": 0.16229196386115072,
+        "std": 0.0010308836608977068,
+        "n": 5
+      },
+      "share_kk": {
+        "mean": 0.16333808844507844,
+        "std": 0.000291189936136844,
+        "n": 5
+      },
+      "share_uz": {
+        "mean": 0.16623870660960532,
+        "std": 0.00026044819662632106,
+        "n": 5
+      },
+      "share_ug": {
+        "mean": 0.16785544460294816,
+        "std": 0.00023775558725629142,
+        "n": 5
+      }
+    }
+  },
+  "tstr_by_language": {
+    "VAE (β=1)": {
+      "en": {
+        "mean": 0.7421568627450981,
+        "std": 0.02235638088429683,
+        "n": 5
+      },
+      "ru": {
+        "mean": 0.7558823529411764,
+        "std": 0.026260971050938966,
+        "n": 5
+      },
+      "tr": {
+        "mean": 0.7696078431372548,
+        "std": 0.024995193694082245,
+        "n": 5
+      },
+      "kk": {
+        "mean": 0.634313725490196,
+        "std": 0.03335495262000787,
+        "n": 5
+      },
+      "uz": {
+        "mean": 0.6186274509803922,
+        "std": 0.021197792461215354,
+        "n": 5
+      },
+      "ug": {
+        "mean": 0.4362745098039215,
+        "std": 0.03749279054112343,
+        "n": 5
+      }
+    },
+    "WGAN-GP": {
+      "en": {
+        "mean": 0.30098039215686273,
+        "std": 0.04671031078263371,
+        "n": 5
+      },
+      "ru": {
+        "mean": 0.30098039215686273,
+        "std": 0.021535179055381177,
+        "n": 5
+      },
+      "tr": {
+        "mean": 0.3098039215686274,
+        "std": 0.028031330304893708,
+        "n": 5
+      },
+      "kk": {
+        "mean": 0.2931372549019608,
+        "std": 0.017469146746279855,
+        "n": 5
+      },
+      "uz": {
+        "mean": 0.2833333333333333,
+        "std": 0.04334841366555714,
+        "n": 5
+      },
+      "ug": {
+        "mean": 0.25098039215686274,
+        "std": 0.016767285663222626,
+        "n": 5
+      }
+    },
+    "control: collapsed": {
+      "en": {
+        "mean": 0.8470588235294118,
+        "std": 0.005369828995148668,
+        "n": 5
+      },
+      "ru": {
+        "mean": 0.8235294117647058,
+        "std": 0.0,
+        "n": 5
+      },
+      "tr": {
+        "mean": 0.8529411764705882,
+        "std": 0.0,
+        "n": 5
+      },
+      "kk": {
+        "mean": 0.55,
+        "std": 0.005369828995148699,
+        "n": 5
+      },
+      "uz": {
+        "mean": 0.6029411764705882,
+        "std": 0.0,
+        "n": 5
+      },
+      "ug": {
+        "mean": 0.353921568627451,
+        "std": 0.002192223507352727,
+        "n": 5
+      }
+    },
+    "control: copies": {
+      "en": {
+        "mean": 0.8352941176470589,
+        "std": 0.004384447014705454,
+        "n": 5
+      },
+      "ru": {
+        "mean": 0.8294117647058824,
+        "std": 0.002192223507352727,
+        "n": 5
+      },
+      "tr": {
+        "mean": 0.8294117647058824,
+        "std": 0.002192223507352727,
+        "n": 5
+      },
+      "kk": {
+        "mean": 0.6892156862745098,
+        "std": 0.002684914497574334,
+        "n": 5
+      },
+      "uz": {
+        "mean": 0.6470588235294118,
+        "std": 0.00346620971169875,
+        "n": 5
+      },
+      "ug": {
+        "mean": 0.5294117647058824,
+        "std": 0.0,
+        "n": 5
+      }
+    }
+  },
+  "interpolation_translation": [
+    {
+      "t": 0.0,
+      "nearest_lang": "ru",
+      "nearest_topic": "health",
+      "same_sentence_as_start": true,
+      "cosine": 0.786,
+      "nearest_text_en": "Lead researchers say this may bring early detection of cancer, tuberculosis, HIV and malar"
+    },
+    {
+      "t": 0.125,
+      "nearest_lang": "ru",
+      "nearest_topic": "health",
+      "same_sentence_as_start": true,
+      "cosine": 0.787,
+      "nearest_text_en": "Lead researchers say this may bring early detection of cancer, tuberculosis, HIV and malar"
+    },
+    {
+      "t": 0.25,
+      "nearest_lang": "ru",
+      "nearest_topic": "health",
+      "same_sentence_as_start": true,
+      "cosine": 0.756,
+      "nearest_text_en": "Lead researchers say this may bring early detection of cancer, tuberculosis, HIV and malar"
+    },
+    {
+      "t": 0.375,
+      "nearest_lang": "kk",
+      "nearest_topic": "health",
+      "same_sentence_as_start": false,
+      "cosine": 0.783,
+      "nearest_text_en": "In one year's time, an infected person may infect 10 to 15 close contacts."
+    },
+    {
+      "t": 0.5,
+      "nearest_lang": "kk",
+      "nearest_topic": "health",
+      "same_sentence_as_start": false,
+      "cosine": 0.899,
+      "nearest_text_en": "At home, due to this constant exposure to the local germs, odds are very high that you're "
+    },
+    {
+      "t": 0.625,
+      "nearest_lang": "kk",
+      "nearest_topic": "science/technology",
+      "same_sentence_as_start": false,
+      "cosine": 0.966,
+      "nearest_text_en": "Pests can spoil food, cause irritation, or in a worse case cause allergic reactions, sprea"
+    },
+    {
+      "t": 0.75,
+      "nearest_lang": "kk",
+      "nearest_topic": "health",
+      "same_sentence_as_start": false,
+      "cosine": 0.986,
+      "nearest_text_en": "Plans for vaccines to be delivered to the historically most affected areas this year were "
+    },
+    {
+      "t": 0.875,
+      "nearest_lang": "kk",
+      "nearest_topic": "travel",
+      "same_sentence_as_start": false,
+      "cosine": 0.993,
+      "nearest_text_en": "In addition, be aware that odors attract bears and other wildlife, so avoid carrying or co"
+    },
+    {
+      "t": 1.0,
+      "nearest_lang": "kk",
+      "nearest_topic": "travel",
+      "same_sentence_as_start": false,
+      "cosine": 0.995,
+      "nearest_text_en": "In addition, be aware that odors attract bears and other wildlife, so avoid carrying or co"
+    }
+  ],
+  "interpolation_topic": [
+    {
+      "t": 0.0,
+      "nearest_lang": "en",
+      "nearest_topic": "sports",
+      "same_sentence_as_start": false,
+      "cosine": 0.766,
+      "nearest_text_en": "28-year-old Vidal had joined Barça three seasons ago, from Sevilla."
+    },
+    {
+      "t": 0.125,
+      "nearest_lang": "en",
+      "nearest_topic": "sports",
+      "same_sentence_as_start": true,
+      "cosine": 0.744,
+      "nearest_text_en": "Since moving to the Catalan-capital, Vidal had played 49 games for the club."
+    },
+    {
+      "t": 0.25,
+      "nearest_lang": "en",
+      "nearest_topic": "sports",
+      "same_sentence_as_start": true,
+      "cosine": 0.707,
+      "nearest_text_en": "Since moving to the Catalan-capital, Vidal had played 49 games for the club."
+    },
+    {
+      "t": 0.375,
+      "nearest_lang": "en",
+      "nearest_topic": "sports",
+      "same_sentence_as_start": true,
+      "cosine": 0.619,
+      "nearest_text_en": "Since moving to the Catalan-capital, Vidal had played 49 games for the club."
+    },
+    {
+      "t": 0.5,
+      "nearest_lang": "kk",
+      "nearest_topic": "health",
+      "same_sentence_as_start": false,
+      "cosine": 0.669,
+      "nearest_text_en": "However, the percentage of XDR-TB in the entire group of people with tuberculosis still se"
+    },
+    {
+      "t": 0.625,
+      "nearest_lang": "kk",
+      "nearest_topic": "health",
+      "same_sentence_as_start": false,
+      "cosine": 0.749,
+      "nearest_text_en": "However, the percentage of XDR-TB in the entire group of people with tuberculosis still se"
+    },
+    {
+      "t": 0.75,
+      "nearest_lang": "kk",
+      "nearest_topic": "health",
+      "same_sentence_as_start": false,
+      "cosine": 0.773,
+      "nearest_text_en": "However, the percentage of XDR-TB in the entire group of people with tuberculosis still se"
+    },
+    {
+      "t": 0.875,
+      "nearest_lang": "ru",
+      "nearest_topic": "health",
+      "same_sentence_as_start": false,
+      "cosine": 0.776,
+      "nearest_text_en": "Lead researchers say this may bring early detection of cancer, tuberculosis, HIV and malar"
+    },
+    {
+      "t": 1.0,
+      "nearest_lang": "ru",
+      "nearest_topic": "health",
+      "same_sentence_as_start": false,
+      "cosine": 0.786,
+      "nearest_text_en": "Lead researchers say this may bring early detection of cancer, tuberculosis, HIV and malar"
+    }
+  ],
+  "meaning_kept": [
+    {
+      "target_language": "Russian",
+      "in_minilm_training": true,
+      "share_of_path_on_same_sentence": 0.6588888888888889
+    },
+    {
+      "target_language": "Turkish",
+      "in_minilm_training": true,
+      "share_of_path_on_same_sentence": 0.6655555555555555
+    },
+    {
+      "target_language": "Kazakh",
+      "in_minilm_training": false,
+      "share_of_path_on_same_sentence": 0.45666666666666667
+    },
+    {
+      "target_language": "Uzbek",
+      "in_minilm_training": false,
+      "share_of_path_on_same_sentence": 0.6488888888888888
+    },
+    {
+      "target_language": "Uyghur",
+      "in_minilm_training": false,
+      "share_of_path_on_same_sentence": 0.4011111111111112
+    }
+  ],
+  "augmentation": [
+    {
+      "generator": "VAE",
+      "metric": "delta_overall",
+      "mean": -0.015359477124182975,
+      "ci_low": -0.028729205388152237,
+      "ci_high": -0.0019897488602137123
+    },
+    {
+      "generator": "VAE",
+      "metric": "delta_en",
+      "mean": -0.02352941176470593,
+      "ci_low": -0.04764643755458538,
+      "ci_high": 0.0005876140251735162
+    },
+    {
+      "generator": "VAE",
+      "metric": "delta_ru",
+      "mean": -0.019607843137254923,
+      "ci_low": -0.033217868162734296,
+      "ci_high": -0.005997818111775546
+    },
+    {
+      "generator": "VAE",
+      "metric": "delta_tr",
+      "mean": -0.008823529411764763,
+      "ci_low": -0.0277801007134717,
+      "ci_high": 0.010133041889942173
+    },
+    {
+      "generator": "VAE",
+      "metric": "delta_kk",
+      "mean": -0.01666666666666663,
+      "ci_low": -0.05017055679955566,
+      "ci_high": 0.016837223466222406
+    },
+    {
+      "generator": "VAE",
+      "metric": "delta_uz",
+      "mean": 0.015686274509803866,
+      "ci_low": 0.006658405230431439,
+      "ci_high": 0.024714143789176295
+    },
+    {
+      "generator": "VAE",
+      "metric": "delta_ug",
+      "mean": -0.03921568627450981,
+      "ci_low": -0.0607350253207128,
+      "ci_high": -0.01769634722830682
+    },
+    {
+      "generator": "WGAN-GP",
+      "metric": "delta_overall",
+      "mean": -0.07859477124183004,
+      "ci_low": -0.0935279452894883,
+      "ci_high": -0.06366159719417178
+    },
+    {
+      "generator": "WGAN-GP",
+      "metric": "delta_en",
+      "mean": -0.10294117647058827,
+      "ci_low": -0.13456801662967696,
+      "ci_high": -0.07131433631149958
+    },
+    {
+      "generator": "WGAN-GP",
+      "metric": "delta_ru",
+      "mean": -0.056862745098039257,
+      "ci_low": -0.08067056546140255,
+      "ci_high": -0.03305492473467595
+    },
+    {
+      "generator": "WGAN-GP",
+      "metric": "delta_tr",
+      "mean": -0.07254901960784321,
+      "ci_low": -0.10154827522969588,
+      "ci_high": -0.043549763985990544
+    },
+    {
+      "generator": "WGAN-GP",
+      "metric": "delta_kk",
+      "mean": -0.10098039215686272,
+      "ci_low": -0.14056661866183187,
+      "ci_high": -0.06139416565189357
+    },
+    {
+      "generator": "WGAN-GP",
+      "metric": "delta_uz",
+      "mean": -0.039215686274509866,
+      "ci_low": -0.07282996843677633,
+      "ci_high": -0.0056014041122433925
+    },
+    {
+      "generator": "WGAN-GP",
+      "metric": "delta_ug",
+      "mean": -0.09901960784313726,
+      "ci_low": -0.1215482078988895,
+      "ci_high": -0.07649100778738503
+    }
+  ],
+  "examples": [
+    {
+      "generator": "VAE",
+      "nearest_lang": "kk",
+      "nearest_topic": "science/technology",
+      "cosine": 0.759,
+      "nearest_text": "Оның ұзын жақтарында 70-тен астам ұстарадай өткір тістер және аузының үстіңгі жа",
+      "english_version": "Its long jaws were studded with more than 70 razor-sharp teeth, along with an ex"
+    },
+    {
+      "generator": "VAE",
+      "nearest_lang": "ug",
+      "nearest_topic": "sports",
+      "cosine": 0.586,
+      "nearest_text": "ئۇنىڭ بىرىنچى مۇسابىقىسى سلالوم بولۇپ، ئۇ تۇنجى مەيداندا «پۈتتۈرمىگەن» دېگەن نام",
+      "english_version": "Her first was the Slalom, where she earned a Did Not Finish in her first run. 36"
+    },
+    {
+      "generator": "VAE",
+      "nearest_lang": "kk",
+      "nearest_topic": "entertainment",
+      "cosine": 0.782,
+      "nearest_text": "Дүниежүзілік жәрмеңке (көбінесе Дүниежүзілік көрме немесе жай Экспо деп аталады)",
+      "english_version": "A World's Fair (commonly called World Exposition, or simply Expo) is large inter"
+    },
+    {
+      "generator": "VAE",
+      "nearest_lang": "kk",
+      "nearest_topic": "health",
+      "cosine": 0.517,
+      "nearest_text": "Бұл кристалдардың құрылымы инфрақызыл спектроскопиямен (FTIR) салыстырғанда әсер",
+      "english_version": "The composition of these crystals matches those found in the urine of affected p"
+    },
+    {
+      "generator": "VAE",
+      "nearest_lang": "ug",
+      "nearest_topic": "health",
+      "cosine": 0.662,
+      "nearest_text": "قەرەللىك داۋالاشقا قاتناشقانلار، ئاستا خاراكتېرلىك ئاغرىق بىلەن نورمال بەدەن ھەر",
+      "english_version": "Those participating in regular activity required more support in terms of negati"
+    },
+    {
+      "generator": "WGAN-GP",
+      "nearest_lang": "ug",
+      "nearest_topic": "science/technology",
+      "cosine": 0.796,
+      "nearest_text": "ئىنتېرنېت تورى ئاممىۋىي ئالاقە ۋە شەخسىي ئالاقىنى بىر گەۋدىلەشتۈرىدۇ.",
+      "english_version": "The Internet combines elements of both mass and interpersonal communication."
+    },
+    {
+      "generator": "WGAN-GP",
+      "nearest_lang": "uz",
+      "nearest_topic": "sports",
+      "cosine": 0.669,
+      "nearest_text": "Qish paytida kross yugurish, tananing yuqori qismi uchun gimnastik mashqlar bila",
+      "english_version": "Some cross country running during the winter, combined with gymnasium work for t"
+    },
+    {
+      "generator": "WGAN-GP",
+      "nearest_lang": "kk",
+      "nearest_topic": "health",
+      "cosine": 0.902,
+      "nearest_text": "Эдгар Вегилла қолында және жағында жарақаттар алды, ал Кристофер Шнайдерге бетін",
+      "english_version": "Edgar Veguilla received arm and jaw wounds while Kristoffer Schneider was left r"
+    },
+    {
+      "generator": "WGAN-GP",
+      "nearest_lang": "ug",
+      "nearest_topic": "travel",
+      "cosine": 0.495,
+      "nearest_text": "ساياھەتچىلەرنىڭ ئېزىتقۇنى قوغلىشى خەتەرلىك بولۇپ، بۇنداق قىلىش قىممەتلىك ئېنېرگى",
+      "english_version": "These can be dangerous if the traveler pursue the mirage, wasting precious energ"
+    },
+    {
+      "generator": "WGAN-GP",
+      "nearest_lang": "en",
+      "nearest_topic": "geography",
+      "cosine": 0.454,
+      "nearest_text": "These aren't very nimble so the trail has to take a long swerve around the Trans",
+      "english_version": "These aren't very nimble so the trail has to take a long swerve around the Trans"
+    }
+  ]
+}
