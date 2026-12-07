@@ -1,0 +1,138 @@
+{
+  "n_messages": 6024,
+  "n_sentences": 1004,
+  "languages": [
+    "en",
+    "ru",
+    "tr",
+    "kk",
+    "uz",
+    "ug"
+  ],
+  "split_sentences": {
+    "train": 701,
+    "test": 204,
+    "dev": 99
+  },
+  "topic_counts": {
+    "science/technology": 252,
+    "travel": 198,
+    "politics": 146,
+    "sports": 122,
+    "health": 110,
+    "entertainment": 93,
+    "geography": 83
+  },
+  "surface": [
+    {
+      "lang": "en",
+      "script": "Latin",
+      "chars": 129.1723107569721,
+      "words": 21.465139442231077,
+      "tokens_minilm": 29.98804780876494,
+      "fertility_minilm": 1.4069842745346537,
+      "fertility_labse": 1.2513436255371284,
+      "in_minilm_training": true
+    },
+    {
+      "lang": "ru",
+      "script": "Cyrillic",
+      "chars": 142.503984063745,
+      "words": 19.66733067729084,
+      "tokens_minilm": 35.88247011952191,
+      "fertility_minilm": 1.8416463099226472,
+      "fertility_labse": 1.7153806978371402,
+      "in_minilm_training": true
+    },
+    {
+      "lang": "tr",
+      "script": "Latin",
+      "chars": 133.81374501992033,
+      "words": 17.3695219123506,
+      "tokens_minilm": 31.282868525896415,
+      "fertility_minilm": 1.8230069406337586,
+      "fertility_labse": 1.6969023386107969,
+      "in_minilm_training": true
+    },
+    {
+      "lang": "kk",
+      "script": "Cyrillic",
+      "chars": 133.41235059760956,
+      "words": 17.12051792828685,
+      "tokens_minilm": 34.330677290836654,
+      "fertility_minilm": 2.0205590619843927,
+      "fertility_labse": 1.7884180716332523,
+      "in_minilm_training": false
+    },
+    {
+      "lang": "uz",
+      "script": "Latin",
+      "chars": 147.59661354581672,
+      "words": 17.999003984063744,
+      "tokens_minilm": 40.113545816733065,
+      "fertility_minilm": 2.2492859259213684,
+      "fertility_labse": 1.9797637683150575,
+      "in_minilm_training": false
+    },
+    {
+      "lang": "ug",
+      "script": "Arabic",
+      "chars": 138.9183266932271,
+      "words": 17.55577689243028,
+      "tokens_minilm": 42.537848605577686,
+      "fertility_minilm": 2.445688417466749,
+      "fertility_labse": 2.0394162702638137,
+      "in_minilm_training": false
+    }
+  ],
+  "retrieval_to_en": {
+    "minilm": {
+      "ru": 0.9930278884462151,
+      "tr": 0.9950199203187251,
+      "kk": 0.4701195219123506,
+      "uz": 0.5179282868525896,
+      "ug": 0.2749003984063745
+    },
+    "labse": {
+      "ru": 1.0,
+      "tr": 1.0,
+      "kk": 0.999003984063745,
+      "uz": 0.999003984063745,
+      "ug": 0.999003984063745
+    }
+  },
+  "cosine_translation_vs_random": {
+    "minilm": {
+      "cos_translation": {
+        "ru": 0.8677577376365662,
+        "tr": 0.8764745593070984,
+        "kk": 0.3723156154155731,
+        "uz": 0.45563048124313354,
+        "ug": 0.23315538465976715
+      },
+      "cos_random": {
+        "ru": 0.05110351741313934,
+        "tr": 0.04709843918681145,
+        "kk": 0.033745214343070984,
+        "uz": 0.055888332426548004,
+        "ug": 0.036671027541160583
+      }
+    },
+    "labse": {
+      "cos_translation": {
+        "ru": 0.8628382086753845,
+        "tr": 0.8640761375427246,
+        "kk": 0.8709318041801453,
+        "uz": 0.8769521117210388,
+        "ug": 0.850664496421814
+      },
+      "cos_random": {
+        "ru": 0.22230948507785797,
+        "tr": 0.2228570431470871,
+        "kk": 0.210210382938385,
+        "uz": 0.1970726102590561,
+        "ug": 0.19758179783821106
+      }
+    }
+  }
+}
