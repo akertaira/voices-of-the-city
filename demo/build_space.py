@@ -1,8 +1,8 @@
 """Assemble a self-contained Hugging Face Space (Gradio SDK) in ./space_build.
 
 python demo/build_space.py
-cd space_build && git init && git remote add origin https://huggingface.co/spaces/<user>/voices-of-the-city
-git add . && git commit -m "Deploy router demo" && git push origin main
+Gradio Spaces need paid Space hardware; the deployed demo is the static build
+(demo/export_static.py + demo/deploy_space.py), which runs the same models in the browser.
 """
 
 from __future__ import annotations

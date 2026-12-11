@@ -24,3 +24,4 @@ space_build/
 # intermediate report renders (the PDFs are committed)
 report/*.html
 *.egg-info/
+space_static/
