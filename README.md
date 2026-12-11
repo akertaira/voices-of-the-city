@@ -114,7 +114,7 @@ load, or adversarial inputs. Those are covered by the monitoring and audit plan 
 
 ## Experiment tracking (MLflow)
 
-Every notebook logs a run (parameters, metrics, figures, result files) to a local MLflow store; notebook 04
+Notebooks 01–04 each log a run (parameters, metrics, figures, result files) to a local MLflow store; notebook 04
 registers both router versions as `voices-router` in the MLflow Model Registry with the alias `production`.
 
 ```bash
